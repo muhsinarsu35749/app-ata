@@ -8,6 +8,9 @@ import { InMemoryEventStore, PgEventStore, type EventStore } from "./eventStore"
 
 const PORT = Number(process.env.PORT ?? 3000);
 const DATABASE_URL = process.env.DATABASE_URL;
+// Production (Dockerfile): API_PREFIX=/api and STATIC_DIR=<built PWA>, one container serves both.
+const API_PREFIX = process.env.API_PREFIX ?? "";
+const STATIC_DIR = process.env.STATIC_DIR;
 
 async function migrate(pool: pg.Pool) {
   const dir = join(import.meta.dirname, "..", "migrations");
@@ -28,10 +31,10 @@ async function main() {
   }
 
   const bus = new EventBus();
-  const app = await buildApp({ store, bus, logger: true });
+  const app = await buildApp({ store, bus, logger: true, prefix: API_PREFIX, staticDir: STATIC_DIR });
 
   // Realtime: clients join a channel room, every event with a channelId is pushed to that room.
-  const io = new SocketServer(app.server, { cors: { origin: true } });
+  const io = new SocketServer(app.server, { cors: { origin: true }, path: `${API_PREFIX}/socket.io` });
   io.on("connection", (socket) => {
     socket.on("join", (channelId: string) => socket.join(`channel:${channelId}`));
     socket.on("leave", (channelId: string) => socket.leave(`channel:${channelId}`));
