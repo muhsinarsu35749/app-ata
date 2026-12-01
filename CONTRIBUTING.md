@@ -43,4 +43,4 @@ git switch -c feat/12-attendance-checkin
 
 ## Commit messages
 
-Conventional Commits: `feat(api): …`, `fix(mobile): …`, `docs: …`, `test(events): …`.
+Conventional Commits: `feat(api): …`, `fix(web): …`, `docs: …`, `test(events): …`.

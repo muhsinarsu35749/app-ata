@@ -4,8 +4,8 @@
 
 ```
 ┌──────────────┐  HTTP (commands, queries)   ┌──────────────────────────────┐
-│  Expo app    │ ──────────────────────────▶ │  API (Fastify)                │
-│  (phone)     │                             │   1. validate (zod)           │
+│  PWA         │ ──────────────────────────▶ │  API (Fastify)                │
+│ phone/laptop │                             │   1. validate (zod)           │
 │              │ ◀────── Socket.IO ───────── │   2. makeEvent()              │
 └──────────────┘     pushed events           │   3. store.append()  ──────┐  │
                                              │   4. bus.publish()         │  │
@@ -19,12 +19,13 @@
 
 ## Flow of one message
 
-1. Phone `POST /channels/general/messages` with `{ text }`.
+1. Browser `POST /api/channels/general/messages` (Vite/reverse proxy strips `/api`) →
+   API `POST /channels/general/messages` with `{ text }`.
 2. API validates the body and builds a `message.posted` event (`packages/events`).
 3. Event is appended to `events` (idempotent on event `id`).
 4. Event is published on the in-process bus.
 5. The realtime subscriber pushes it to Socket.IO room `channel:general`.
-6. Every phone in that room appends the message to its list.
+6. Every open app in that room appends the message to its list.
 
 ## Why events
 
@@ -39,7 +40,7 @@
 - Messages are read straight from the event log. Next step: projections (read models).
 - Auth is a dev header. Next step: GitHub OAuth + roster.
 - Channels are hard-coded.
-- No offline support on the phone.
+- No offline support yet (service worker caches only the app shell).
 
 ## Folders
 
@@ -50,7 +51,7 @@ apps/api/            Fastify API, event store, bus, Socket.IO
   src/eventStore.ts  InMemoryEventStore + PgEventStore
   src/bus.ts         EventBus
   src/server.ts      wiring: DB, bus, Socket.IO
-apps/mobile/         Expo app
+apps/web/            PWA (Vite + React)
 packages/events/     event catalog (zod) — the contract
 docs/                you are here
 ```

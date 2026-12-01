@@ -17,4 +17,4 @@ body:
   - type: input
     id: where
     attributes:
-      label: Where (api / mobile, phone model, commit)
+      label: Where (api / web, browser + device, commit)

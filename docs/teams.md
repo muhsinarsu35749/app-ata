@@ -1,6 +1,6 @@
 # Teams
 
-Six teams of 4–5. Each team owns a vertical slice: events, API, mobile screens, tests.
+Six teams of 4–5. Each team owns a vertical slice: events, API, screens, tests.
 
 | Team | Owns | Starts with |
 |---|---|---|
@@ -8,8 +8,8 @@ Six teams of 4–5. Each team owns a vertical slice: events, API, mobile screens
 | **Messaging** | channels, threads, reactions, realtime | channels as events, threads, reactions, message projection |
 | **Attendance** | class sessions, check-in, instructor confirmation, report | `attendance.checked_in` endpoint + screen |
 | **Tasks** | assignments, submissions, GitHub PR webhook | `task.submitted` from a GitHub webhook |
-| **Points & Notifications** | 🏆 extra points, push notifications | points from reactions, Expo push |
-| **Mobile shell** | navigation, design system, auth screens, offline cache | Expo Router, tab layout, theme |
+| **Points & Notifications** | 🏆 extra points, push notifications | points from reactions, Web Push |
+| **App shell** | PWA install, navigation, design system, offline cache | React Router tabs, theme, deploy |
 
 Fill in your team members in `.github/CODEOWNERS` (GitHub usernames) in your first PR.
 
@@ -22,6 +22,6 @@ Fill in your team members in `.github/CODEOWNERS` (GitHub usernames) in your fir
 ## Milestones
 
 1. **M1 — Hello event** (this week): everyone merged one PR. Event catalog drafted.
-2. **M2 — Walking skeleton**: login, channels, messages, check-in work end to end on a phone.
+2. **M2 — Walking skeleton**: login, channels, messages, check-in work end to end, installed on a phone.
 3. **M3 — Class pilot**: one real lab runs on app-ata (fake data off, roster on).
 4. **M4 — Replace Slack**: attendance, submissions, points move from Slack to app-ata.

@@ -5,12 +5,12 @@ It is the single source of truth. Tool-specific files only point here.
 
 ## What this project is
 
-**app-ata**: a mobile messenger for ATA classes that replaces Slack: channels, threads,
+**app-ata**: a messenger for ATA classes (PWA for phones and laptops) that replaces Slack: channels, threads,
 attendance, task submissions, extra points, notifications. Built by the Event Driven
 Programming class. It is an **event-driven system**: every state change is an event.
 
 - `apps/api`: Node + TypeScript, Fastify, Socket.IO, Postgres. Event store + event bus.
-- `apps/mobile`: Expo (React Native + TypeScript). Has its own `AGENTS.md` with Expo rules: read it before touching mobile code.
+- `apps/web`: PWA, Vite + React + TypeScript + vite-plugin-pwa. Has its own `AGENTS.md`: read it before touching web code.
 - `packages/events`: the event catalog (zod schemas). The contract between teams.
 - `docs/`: architecture, event catalog rules, teams and backlog.
 
@@ -20,7 +20,7 @@ Programming class. It is an **event-driven system**: every state change is an ev
 npm install                 # once, from the repo root
 npm run db:up               # Postgres in Docker on localhost:5433
 npm run dev:api             # API on :3000 (in-memory store if DATABASE_URL is unset)
-npm run dev:mobile          # Expo dev server, scan QR with Expo Go
+npm run dev:web             # PWA on :5173 (phones: http://<laptop-ip>:5173)
 npm run check               # typecheck + tests in every workspace. MUST pass before a PR.
 ```
 
@@ -45,14 +45,14 @@ npm run check               # typecheck + tests in every workspace. MUST pass be
 5. Keep PRs small: aim for under 300 changed lines. Split bigger work.
 6. Run `npm run check` before saying you are done. Paste the result in the PR.
 7. Commit messages: Conventional Commits (`feat(attendance): add check-in endpoint`).
-8. Do not add dependencies without saying why in the PR. In `apps/mobile` use `npx expo install`.
+8. Do not add dependencies without saying why in the PR.
 
 ## Never
 
 - Never commit secrets, `.env` files, tokens or real student data.
 - Never push to `main`. Never force-push a shared branch.
 - Never disable a test or a type check to make CI green.
-- Never edit generated folders (`node_modules/`, `apps/mobile/ios`, `apps/mobile/android`).
+- Never edit generated folders (`node_modules/`, `dist/`).
 
 ## Code style
 

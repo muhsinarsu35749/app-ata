@@ -25,4 +25,4 @@ body:
     id: team
     attributes:
       label: Team
-      options: [Platform, Messaging, Attendance, Tasks, Points & Notifications, Mobile shell]
+      options: [Platform, Messaging, Attendance, Tasks, Points & Notifications, App shell]

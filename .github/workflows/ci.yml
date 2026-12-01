@@ -32,6 +32,5 @@ jobs:
         run: npm run typecheck
       - name: Tests (incl. Postgres integration)
         run: npm test
-      - name: Mobile bundle builds
-        working-directory: apps/mobile
-        run: npx expo export --platform android --output-dir /tmp/expo-out
+      - name: PWA builds
+        run: npm run build:web

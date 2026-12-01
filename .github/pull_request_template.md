@@ -12,7 +12,7 @@ Closes #
 
 ## How I tested
 
-<!-- Paste the end of `npm run check`. Screenshot for mobile changes. -->
+<!-- Paste the end of `npm run check`. Screenshot (phone width) for UI changes. -->
 
 ## AI agent
 

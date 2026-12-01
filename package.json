@@ -12,9 +12,10 @@
   "scripts": {
     "db:up": "docker compose up -d db",
     "dev:api": "npm run dev -w @app-ata/api",
-    "dev:mobile": "npm run start -w mobile",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "check": "npm run typecheck && npm run test"
+    "check": "npm run typecheck && npm run test",
+    "dev:web": "npm run dev -w @app-ata/web",
+    "build:web": "npm run build -w @app-ata/web"
   }
 }

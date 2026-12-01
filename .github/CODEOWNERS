@@ -11,11 +11,11 @@
 
 # Messaging
 # /apps/api/src/messaging/      @messaging-member1
-# /apps/mobile/src/messaging/   @messaging-member1
+# /apps/web/src/messaging/      @messaging-member1
 
 # Attendance
 # /apps/api/src/attendance/     @attendance-member1
-# /apps/mobile/src/attendance/  @attendance-member1
+# /apps/web/src/attendance/     @attendance-member1
 
 # Tasks
 # /apps/api/src/tasks/          @tasks-member1
@@ -23,5 +23,5 @@
 # Points & Notifications
 # /apps/api/src/points/         @points-member1
 
-# Mobile shell
-# /apps/mobile/                 @mobile-member1
+# App shell
+# /apps/web/                    @shell-member1

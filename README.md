@@ -1,18 +1,18 @@
 # app-ata
 
-Mobile messenger for ATA classes, built by the Event Driven Programming class.
+Messenger (PWA, phone + laptop) for ATA classes, built by the Event Driven Programming class.
 Goal: replace Slack for our course — channels, threads, attendance, task submissions,
 extra points and notifications — as an **event-driven system**.
 
 ```
- Expo app (phone)  ──HTTP──▶  Fastify API  ──append──▶  events table (Postgres, append-only)
+ PWA (phone/laptop) ──HTTP──▶  Fastify API  ──append──▶  events table (Postgres, append-only)
         ▲                         │
         └──── Socket.IO ◀── event bus ◀── publish
 ```
 
 ## Quick start
 
-Requirements: Node 22+, Docker, the **Expo Go** app on your phone, Git, a GitHub account.
+Requirements: Node 22+, Docker, Git, a GitHub account, a browser (phone optional).
 
 ```bash
 git clone <this repo> && cd app-ata
@@ -22,14 +22,15 @@ export DATABASE_URL=postgres://app:app@localhost:5433/app_ata
 npm run dev:api                    # http://localhost:3000/health
 ```
 
-Mobile (second terminal):
+Web app (second terminal):
 
 ```bash
-cp apps/mobile/.env.example apps/mobile/.env   # put your laptop's LAN IP there
-npm run dev:mobile                             # scan the QR code with Expo Go
+npm run dev:web                    # http://localhost:5173
 ```
 
-Phone and laptop must be on the same Wi-Fi. On a network that blocks it, use `npx expo start --tunnel` in `apps/mobile`.
+On your phone (same Wi-Fi): open `http://<laptop-LAN-IP>:5173` (Vite prints the Network URL).
+Vite forwards `/api` to the API, so nothing else to configure.
+Installing to the home screen and push notifications need HTTPS: they work on the deployed app, not over LAN HTTP.
 
 Try the API without the app:
 
@@ -48,4 +49,5 @@ Run everything CI runs: `npm run check`.
 - [docs/architecture.md](docs/architecture.md) — how the pieces fit
 - [docs/events.md](docs/events.md) — the event catalog and its rules
 - [docs/teams.md](docs/teams.md) — teams, ownership, backlog
+- [apps/web/AGENTS.md](apps/web/AGENTS.md) — rules for the PWA
 - [docs/agents-setup.md](docs/agents-setup.md) — setting up Copilot / Cursor / Gemini
