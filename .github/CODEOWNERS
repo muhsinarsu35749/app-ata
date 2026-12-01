@@ -1,0 +1,27 @@
+# Each team adds its members' GitHub usernames in its first PR.
+# Format: <path> @user1 @user2
+# Until then, the instructor owns everything.
+
+*                       @pbrudny
+
+# Platform: event contract, CI, migrations
+# /packages/events/     @platform-member1 @platform-member2
+# /.github/             @platform-member1
+# /apps/api/migrations/ @platform-member1
+
+# Messaging
+# /apps/api/src/messaging/      @messaging-member1
+# /apps/mobile/src/messaging/   @messaging-member1
+
+# Attendance
+# /apps/api/src/attendance/     @attendance-member1
+# /apps/mobile/src/attendance/  @attendance-member1
+
+# Tasks
+# /apps/api/src/tasks/          @tasks-member1
+
+# Points & Notifications
+# /apps/api/src/points/         @points-member1
+
+# Mobile shell
+# /apps/mobile/                 @mobile-member1

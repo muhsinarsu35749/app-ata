@@ -1,0 +1,20 @@
+{
+  "name": "app-ata",
+  "private": true,
+  "description": "ATA class messenger: channels, attendance, task submissions, points. Built by EDP students.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d db",
+    "dev:api": "npm run dev -w @app-ata/api",
+    "dev:mobile": "npm run start -w mobile",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "check": "npm run typecheck && npm run test"
+  }
+}

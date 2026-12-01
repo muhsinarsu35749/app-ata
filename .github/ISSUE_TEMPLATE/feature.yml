@@ -1,0 +1,28 @@
+name: Feature / task
+description: Something to build
+labels: ["type:feature"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      placeholder: As a student, I want to …, so that …
+    validations:
+      required: true
+  - type: textarea
+    id: events
+    attributes:
+      label: Events
+      description: Which events are produced or consumed?
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: "- [ ] …"
+    validations:
+      required: true
+  - type: dropdown
+    id: team
+    attributes:
+      label: Team
+      options: [Platform, Messaging, Attendance, Tasks, Points & Notifications, Mobile shell]
