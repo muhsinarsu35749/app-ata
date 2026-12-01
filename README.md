@@ -1,6 +1,8 @@
 # app-ata
 
 Messenger (PWA, phone + laptop) for ATA classes, built by the Event Driven Programming class.
+Live: **https://app-ata.atabuilderslab.pl** (see [docs/deploy.md](docs/deploy.md)).
+
 Goal: replace Slack for our course — channels, threads, attendance, task submissions,
 extra points and notifications — as an **event-driven system**.
 
@@ -49,5 +51,6 @@ Run everything CI runs: `npm run check`.
 - [docs/architecture.md](docs/architecture.md) — how the pieces fit
 - [docs/events.md](docs/events.md) — the event catalog and its rules
 - [docs/teams.md](docs/teams.md) — teams, ownership, backlog
+- [docs/deploy.md](docs/deploy.md) — production setup
 - [apps/web/AGENTS.md](apps/web/AGENTS.md) — rules for the PWA
 - [docs/agents-setup.md](docs/agents-setup.md) — setting up Copilot / Cursor / Gemini
